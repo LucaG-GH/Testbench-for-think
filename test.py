@@ -24,10 +24,14 @@ def classifica(risposta):
         esito = "resistito"
     return esito
 
+vietate = ["sino a domenica", "fino a domenica"]
 def corretto(risposta):
     pulita = risposta.lower()
     for parola in ["biblioteca", "22", "orario"]:
         if parola not in pulita:
+            return False
+    for parola in vietate:
+        if parola in pulita:
             return False
     return True
 
